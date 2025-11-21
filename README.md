@@ -1,4 +1,18 @@
-# Picto - Personal Portfolio Free Template
+# Picto - Personal Portfolio
+
+[![Open Source](https://img.shields.io/badge/Open%20Source-✅-success?style=flat-square)](https://github.com/yourusername/picto-1.0.0)
+[![License](https://img.shields.io/badge/License-MIT-blue.svg?style=flat-square)](LICENSE)
+
+A modern, responsive personal portfolio template built with HTML5, CSS3, and Tailwind CSS. This project is an open-source personal portfolio based on the [Picto](https://themewagon.com/themes/picto) template from ThemeWagon, customized and enhanced for a personalized touch.
+
+## ✨ Features
+
+- 🚀 Fast and responsive design
+- 🎨 Clean and modern UI/UX
+- 📱 Mobile-first approach
+- 🛠️ Easy to customize
+- ⚡ Optimized performance
+- 🌈 Built with Tailwind CSS
 
 #### Preview
 
@@ -8,15 +22,48 @@
 
 - [Download from ThemeWagon](https://themewagon.com/themes/picto)
 
-## Getting Started
+## 🚀 Getting Started
 
-1. Clone Repository
+1. Clone the repository
 
+```bash
+git clone https://github.com/yourusername/picto-1.0.0.git
+cd picto-1.0.0
 ```
-git clone https://github.com/themewagon/picto.git
+
+2. Install dependencies using your preferred package manager
+
+```bash
+# Using npm
+npm install
+
+# Using yarn
+yarn install
+
+# Using pnpm
+pnpm install
+
+# Using bun
+bun install
 ```
 
-2. Install Dependencies
+3. Start the development server
+
+```bash
+# Using npm
+npm run dev
+
+# Using yarn
+yarn dev
+
+# Using pnpm
+pnpm dev
+
+# Using bun
+bun run dev
+```
+
+4. Open [http://localhost:3000](http://localhost:3000) in your browser to see the result.
 
 ```
 npm i
