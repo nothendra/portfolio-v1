@@ -34,33 +34,6 @@ const projectData = [
       "Developed a modern admin panel with a focus on usability and seamless navigation for end users and so on.",
     link: "#!",
   },
-  {
-    id: 4,
-    image: card4,
-    category: "UI-UX DESIGN",
-    title: "Product Admin Dashboard",
-    description:
-      "Created a responsive dashboard layout that adapts smoothly across devices and screen sizes and so on.",
-    link: "#!",
-  },
-  {
-    id: 5,
-    image: card5,
-    category: "UI-UX DESIGN",
-    title: "Product Admin Dashboard",
-    description:
-      "Implemented interactive charts and widgets to visualize product data effectively for stakeholders.",
-    link: "#!",
-  },
-  {
-    id: 6,
-    image: card6,
-    category: "UI-UX DESIGN",
-    title: "Product Admin Dashboard",
-    description:
-      "Enhanced user experience by streamlining workflows and optimizing interface components and so on.",
-    link: "#!",
-  },
 ];
 
 const Portfolio = () => {
@@ -73,8 +46,7 @@ const Portfolio = () => {
         <div className="max-sm:px-2 text-center mx-auto max-w-144.25">
           <p className="section-title ">Portfolio</p>
           <p className="font-normal text-[18px] max-sm:text-[14px] pt-6 text-gray-400">
-            Here's a selection of my recent work, showcasing my skills in
-            creating user-centric and visually appealing interfaces.
+            Here's a selection of my recent work.
           </p>
         </div>
       </div>

@@ -1,12 +1,12 @@
 import Introduction from "../components/introduction/Introduction";
 import Profile from "../components/profile/Profile";
-import WorkProcess from "../components/workProcess/WorkProcess";
+import WorkProcess from "../components/extras/workProcess/WorkProcess";
 import Portfolio from "../components/portfolio/Portfolio";
 import WorkTogether from "../components/workTogether/WorkTogether";
-import Blog from "../components/blog/Blog";
+import Blog from "../components/extras/blog/Blog";
 import Profession from "../components/profession/Profession";
-import HappyClients from "../components/happyClients/HappyClients";
-import Testimonial from "../components/testimonial/Testimonial";
+import HappyClients from "../components/extras/happyClients/HappyClients";
+import Testimonial from "../components/extras/testimonial/Testimonial";
 import Contact from "../components/contact/Contact";
 import "../../index.css";
 
@@ -23,7 +23,7 @@ const Home = () => {
         <WorkProcess />
       </div> */}
       <div className="">
-      <Portfolio />
+        <Portfolio />
       </div>
       <div className="bg-gray-900">
         <WorkTogether />
@@ -34,8 +34,8 @@ const Home = () => {
       <div className="bg-soft-white">
         <Profession />
       </div>
-      {/* <HappyClients />
-      <Testimonial /> */}
+      {/* <HappyClients /> */}
+      {/* <Testimonial /> */}
       <div className="contact-section">
       <Contact />
       </div>

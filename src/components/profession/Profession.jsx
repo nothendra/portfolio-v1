@@ -1,23 +1,24 @@
 import Roles from "./Roles";
+import { Link } from "react-scroll";
 
 const rolesData = [
   {
     id: 1,
-    title: "User Experience (UX)",
+    title: "Full-stack Web Development",
     description:
-      "I design intuitive and enjoyable experiences by understanding user needs, conducting research, and creating wireframes and prototypes that enhance usability.",
+      "I design and build web applications through responsive and performant stacks such as Next.js or Laravel that ensures optimal feature experience.",
   },
   {
     id: 2,
-    title: "User Interface (UI)",
+    title: "Video Editting",
     description:
-      "I craft visually appealing and consistent interfaces, focusing on layout, color, and typography to ensure a seamless and engaging user journey.",
+      "I craft visually appealing and engaging videos through motion graphics & compositing using DaVinci Resolve to tell stories and maximize attention retention.",
   },
   {
     id: 3,
-    title: "Web Development",
+    title: "IT Project Assistance",
     description:
-      "I build responsive and high-performance web applications using modern technologies, ensuring accessibility, scalability, and maintainability.",
+      "I assist in the development of projects by providing support and proper documentation to ensure best information exchange between your clients.",
   },
 ];
 
@@ -28,25 +29,29 @@ const Profession = () => {
       id="services"
     >
       <div className="flex flex-col justify-between h-fit md:pe-8 lg:pe-35.75 max-md:text-center my-auto">
-        <p className="section-title max-md:text-center">What I do?</p>
+        <p className="section-title max-md:text-center">What do I do?</p>
         <div className="mt-6 text-[14px]">
           <p className="text-xs sm:text-lg font-normal text-gray-400 mb-4">
-            I specialize in designing user experiences, crafting engaging
-            interfaces, and building robust web applications that deliver value
-            and usability.
+            I offer services regarding web development and video editting for learning
+            opportunities as a software engineering student.
           </p>
           <p className="text-xs sm:text-lg font-normal text-gray-400">
             My approach combines creativity and technical expertise to deliver
             solutions that are both visually appealing and highly functional for
-            users.
+            prospects.
           </p>
         </div>
-        <a
-          href="#!"
+        <Link
+          href="contact#"
+          offset={-170}
+          spy={true}
+          to={`contact`}
+          smooth={true}
+          duration={1000}
           className="mt-5 md:mt-12.5 btn btn-primary text-white w-fit md:py-3 md:px-6 text-[12px] sm:text-[16px] font-semibold max-md:mx-auto max-md:mb-5"
         >
           Say Hello!
-        </a>
+        </Link>
       </div>
       <div className="">
         {rolesData.map((role, index) => (

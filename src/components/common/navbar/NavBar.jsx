@@ -1,13 +1,14 @@
 import { useEffect, useState } from "react";
+import SignIn from '../../auth/SignIn';
 import logo from "../../../assets/logo.png";
 import { Link } from "react-scroll";
 
 const navItems = [
   { id: 1, name: "Home", url: "introduction" },
   { id: 2, name: "About", url: "profile" },
-  { id: 3, name: "Process", url: "work-process" },
+  // { id: 3, name: "Process", url: "work-process" },
   { id: 4, name: "Portfolio", url: "portfolio" },
-  { id: 5, name: "Blog", url: "blog" },
+  // { id: 5, name: "Blog", url: "blog" },
   { id: 6, name: "Services", url: "services" },
 ];
 
@@ -25,7 +26,7 @@ const menu = navItems.map((item) => (
       smooth={true}
       duration={1000}
       spy={true}
-      offset={-140}
+      offset={-150}
       activeStyle={{
         backgroundColor: "#9929fb",
         color: "white",
@@ -50,15 +51,37 @@ const NavBar = () => {
     };
   }, []);
 
+  // Add Contact to mobile menu items
+  const mobileMenuItems = [
+    ...navItems,
+    { id: 'contact-mobile', name: 'Contact', url: 'contact' },
+  ];
+
+  const mobileMenu = mobileMenuItems.map((item) => (
+    <li key={item.id}>
+      <Link
+        onClick={handleMenuClick}
+        to={item.url.toLowerCase()}
+        smooth={true}
+        duration={1000}
+        spy={true}
+        offset={item.url === 'contact' ? -85 : -80}
+        className="w-full text-left px-4 py-2 hover:bg-gray-100 rounded-md"
+      >
+        {item.name}
+      </Link>
+    </li>
+  ));
+
   return (
     <div
-      className={`sticky top-0 ${
+      className={`fixed top-0 left-0 w-full ${
         position > 50
-          ? "bg-soft-white border-b border-gray-300"
-          : "bg-white border-white"
-      } z-50 transition-all duration-1000`}
+          ? "bg-white/80 backdrop-blur-sm shadow-lg"
+          : "bg-white/50 backdrop-blur-sm"
+      } z-50 transition-all duration-300 border-b border-gray-200`}
     >
-      <div className="navbar flex justify-between mx-auto content">
+      <div className="navbar flex justify-between w-full max-w-7xl mx-auto px-6 py-2">
         <div className="flex items-center justify-between">
           <div className="dropdown">
             <div tabIndex={0} role="button" className="btn btn-ghost lg:hidden">
@@ -79,9 +102,13 @@ const NavBar = () => {
             </div>
             <ul
               tabIndex={0}
-              className={`menu menu-lg dropdown-content rounded-box z-1 mt-3 w-lvw p-2 shadow font-semibold flex-nowrap bg-white text-black`}
+              className="menu menu-lg dropdown-content rounded-box z-1 mt-4 w-auto min-w-[200px] p-2 shadow-lg font-semibold bg-white text-black"
+              style={{
+                marginTop: '0.75rem', // Additional spacing from navbar
+                marginLeft: '-1rem'   // Align with the left edge of the navbar
+              }}
             >
-              {menu}
+              {mobileMenu}
             </ul>
           </div>
 
@@ -90,29 +117,43 @@ const NavBar = () => {
             to={`introduction`}
             smooth={true}
             duration={900}
-            className="flex items-center border-0 lg:max-xxl:ps-5"
+            className="text-2xl sm:text-[32px] font-semibold hover:text-picto-primary transition-colors duration-200"
           >
-            <img src={logo} className="h-8 sm:h-14 rounded-2xl" alt="logo" />
-            <p className="text-2xl sm:text-[32px] my-auto ms-[12px] font-semibold">
-              Brooklyn
-            </p>
+            Mahendra
           </Link>
         </div>
 
         <div className="lg:flex items-center">
-          <ul className="hidden lg:flex menu menu-horizontal text-[16px] font-medium md:shrink-0">
+          <ul className="hidden lg:flex menu menu-horizontal text-[16px] font-medium md:shrink-0 gap-1">
             {menu}
           </ul>
-          <p className="">
+          <p className="flex gap-2">
             <Link
-              className="btn btn-sm xs:btn-md sm:btn-lg btn-primary"
+              className="hidden lg:flex btn btn-sm xs:btn-md sm:btn-lg border-picto-primary text-picto-primary hover:bg-picto-primary hover:border-picto-primary hover:text-white"
               href="#contact"
+              offset={-170}
+              spy={true}
               to={`contact`}
               smooth={true}
-              duration={900}
+              duration={1000}
             >
               Contact
             </Link>
+            <button
+            className="btn btn-sm xs:btn-md sm:btn-lg btn-primary text-white hover:bg-picto-primary-dark"
+            onClick={() => setShowAuthModal(true)}
+            >
+              Sign In
+            </button>
+            {/* <Link
+              className="btn btn-sm xs:btn-md sm:btn-lg btn-primary text-white hover:bg-picto-primary-dark"
+              href="#signin"
+              to={`signin`}
+              smooth={true}
+              duration={900}
+            >
+              Sign In
+            </Link> */}
           </p>
         </div>
       </div>

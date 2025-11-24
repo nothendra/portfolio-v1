@@ -53,17 +53,27 @@ body {
 }
 
 .introduction-profile-background {
-  background: radial-gradient(
-      circle at 12% 100%,
+  background: 
+    /* First gradient - moved up slightly */
+    radial-gradient(
+      circle at 12% 70%,  /* Changed from 100% to 90% to move up */
       #ffe2b0f5 1% 5px,
       transparent 15%
     ),
-    /* bottom left */
-      radial-gradient(circle at 95% -15%, #da4df166 5%, transparent 30%),
-    /* top right */
-      radial-gradient(circle at center right, #c4f5e9b2 2%, transparent 35%); /* center right */
-}
-.blog-background {
-  background: radial-gradient(circle at -10% 0%, #da4df166 1%, transparent 25%),
-    radial-gradient(circle at 110% 30%, #c4f5e9b2 5%, transparent 25%);
+    /* Second gradient - moved up and adjusted size */
+    radial-gradient(
+      circle at 95% 15%,  /* Changed from -15% to 5% to move down slightly */
+      #da4df166 5%,
+      transparent 25%    /* Reduced from 30% to 25% to make it smaller */
+    ),
+    /* Third gradient - adjusted position and size */
+    radial-gradient(
+      circle at center 70%,  /* Added vertical position */
+      #c4f5e9b2 2%,
+      transparent 25%        /* Reduced from 35% to 25% to make it smaller */
+    );
+  /* Add padding to prevent edge cutoff */
+  padding-bottom: 1px;
+  /* Add a subtle shadow to help blend with the next section */
+  box-shadow: 0 -10px 15px -10px rgba(0,0,0,0.1) inset;
 }

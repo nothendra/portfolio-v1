@@ -1,4 +1,4 @@
-import person from "../../assets/images/person.png";
+import person from "../../assets/images/selfie1.png";
 import "./introduction.css";
 import { Link } from 'react-scroll';
 // import InformationSummary from "./InformationSummary";
@@ -33,7 +33,7 @@ const Introduction = () => {
           <p className="text-3xl xxs:text-4xl sm:max-xl:text-5xl xl:text-6xl font-semibold w-full">
             Hello, I'm
             <span className="text-nowrap shrink-0 inline-block w-full">
-              Raditya Mahendra
+              Raditya <span className="bg-highlight-green">Mahen</span>dra
             </span>
           </p>
           <p className="text-xs xxs:text-lg lg:text-[18px] my-6">
@@ -46,6 +46,7 @@ const Introduction = () => {
             <Link
               to="contact"
               smooth={true}
+              offset={-150}
               duration={1000}
               className="btn-primary btn btn-xs xxs:btn-lg text-white"
             >
@@ -65,9 +66,9 @@ const Introduction = () => {
         className={`max-w-134 w-full h-full max-lg:mx-auto aspect-[536/636] relative`}
       >
         <img
-          className={`shadow-2xl shadow-gray-200 w-full h-full absolute bottom-0 object-cover bg-white rounded-3xl`}
+          className={` shadow-gray-200 w-full h-full absolute bottom-0 object-cover bg-white rounded-3xl`}
           src={person}
-          alt="person"
+          alt="Myself"
         />
       </div>
     </div>
