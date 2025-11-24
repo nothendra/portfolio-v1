@@ -15,7 +15,24 @@ const telegramSVG = (
 const commonClass =
   "input input-lg border-0 border-b-2 focus:outline-none focus:placeholder:text-picto-primary placeholder:text-[15px] md:placeholder:text-lg focus:border-picto-primary border-[#E6E8EB] w-full rounded-none px-0";
 
+const textareaClass = `${commonClass} py-0`;
+
+import { useState, useRef, useEffect } from 'react';
+
 const Form = () => {
+  const [textareaHeight, setTextareaHeight] = useState('auto');
+  const textareaRef = useRef(null);
+
+  const adjustTextareaHeight = () => {
+    if (textareaRef.current) {
+      textareaRef.current.style.height = 'auto';
+      textareaRef.current.style.height = `${textareaRef.current.scrollHeight}px`;
+    }
+  };
+
+  useEffect(() => {
+    adjustTextareaHeight();
+  }, []);
   return (
     <div>
       <p className="text-[12px] xs:text-[14px] max-lg:text-center sm:text-lg font-normal text-soft-dark">
@@ -52,12 +69,17 @@ const Form = () => {
             />
           </div>
 
-          <input
-            type="text"
-            placeholder="Message*"
-            className={`${commonClass}`}
-            required
-          />
+          <div className="relative w-full">
+            <textarea
+              ref={textareaRef}
+              placeholder="Message*"
+              className={`${textareaClass} min-h-[60px] resize-none overflow-hidden transition-all duration-200`}
+              style={{ height: textareaHeight }}
+              onInput={adjustTextareaHeight}
+              rows={1}
+              required
+            />
+          </div>
           <button
             type="submit"
             className="btn gap-3 max-lg:mx-auto btn-primary rounded-sm mt-5 text-[13px] md:text-[16px] w-fit font-semibold lg:mt-12.5 p-2 md:px-4"
